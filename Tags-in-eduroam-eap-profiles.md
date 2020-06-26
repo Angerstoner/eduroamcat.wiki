@@ -26,7 +26,7 @@ Tags are structured in nested XML order, number in brackets indicates how often 
         - (0..1) MinRSNProto
         - (0..1) ConsortiumOID
 
-- (1) ProviderInfo: as it's not mentioned in the draft it's unclear how often these child tags can occur. But most of the tags are by nature (0..1), 
+- (1) ProviderInfo: as it's not mentioned in the draft it's unclear how often these child tags can occur. But most of the tags are by nature (0..1)
     - (0..1) DisplayName
     - (0..1) Description
     - (0..*) ProviderLocation
