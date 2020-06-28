@@ -24,21 +24,19 @@ Tags are structured in nested XML order, number in brackets indicates how often 
             - (0..1) ServerSideCredential: see above
             - (0..1) ClientSideCredential: see above
             - (0..1) NonEAPAuthMethod: mutual exclusive with EAPMethod; contains enumerated integer which points to a authentication method not based on EAP
-
 - (0..1) CredentialApplicability: not mentioned in the rfc draft but still used in many eap-configs
     - (0..*) IEEE80211:
-        - (0..1) SSID 
-        - (0..1) MinRSNProto
-        - (0..1) ConsortiumOID
+        - (0..1) SSID: SSID of the network with which the connection 
+        - (0..1) MinRSNProto: https://en.wikipedia.org/wiki/IEEE_802.11i-2004
+        - (0..1) ConsortiumOID: not really implemented, hotspot 2.0 stuff
 
-- (1) ProviderInfo: as it's not mentioned in the draft it's unclear how often these child tags can occur. But most of the tags are by nature (0..1)
-    - (0..1) DisplayName
-    - (0..1) Description
-    - (0..*) ProviderLocation
-    - (0..1) ProviderLogo
-    - (0..1) TermsOfUse
-    - (0..1) Helpdesk
+- (1) ProviderInfo: as it's not mentioned in the draft it's unclear how often these child tags can occur. But most of the tags are by nature (0..1), 
+    - (0..1) DisplayName: user-friendly name for the EAP Identity Provider
+    - (0..1) Description: generic description which should be presented to the user
+    - (0..*) ProviderLocation: approximate geo location of EAP Identity Provider
+    - (0..1) ProviderLogo: specifies logo of the EAP Identity Provider; encoded in base64
+    - (0..1) TermsOfUse: terms of use which must be acknowledged by the user prior to installation on the system
+    - (0..1) Helpdesk: container with elements describing the helpdesk of the EAP Identity Provider
         - (0..1) EmailAddress
         - (0..1) WebAdress
         - (0..1) Phone
-
